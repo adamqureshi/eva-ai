@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>EVA — ONLYEV AI Marketplace</title>
+  <meta name="description" content="Chat with EVA to shop electric cars for sale, or sell your EV for a cash offer." />
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <img class="logo" src="assets/logo.png" alt="ONLYEV icon" />
+      <div class="brand">
+        <div class="brand-title">EVA</div>
+        <div class="brand-subtitle">ONLYEV AI — Electric Car Marketplace</div>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="dealer.html" aria-label="Dealer page">Dealers</a>
+      </div>
+    </header>
+
+    <nav class="chips container" aria-label="Quick actions">
+      <button class="chip" data-prompt="Shop for an electric car">Shop for an electric car</button>
+      <button class="chip" data-prompt="Sell your electric car">Sell your electric car</button>
+      <button class="chip secondary" data-prompt="Set an alert for a specific EV">Set an alert</button>
+      <button class="chip secondary" data-prompt="What EV is best for my budget and commute?">Help me choose</button>
+    </nav>
+
+    <main class="chat" id="chat">
+      <div class="container">
+        <section class="intro" aria-label="Welcome">
+          <h1>Hi — I’m EVA. Let’s find your next EV.</h1>
+          <p>
+            Tell me what you need (budget, range, charging, seating, body style). Or if you’re selling, I’ll help you get a cash offer
+            from dealers on ONLYEV.
+          </p>
+          <div class="mini">
+            <span class="pill">Electric only</span>
+            <span class="pill">Fast filters</span>
+            <span class="pill">Dealer cash offers</span>
+            <span class="pill">Alerts via text/email</span>
+          </div>
+        </section>
+
+        <section class="turns" id="turns" aria-label="Conversation"></section>
+      </div>
+    </main>
+
+    <footer class="composer" aria-label="Message composer">
+      <div class="composer-inner">
+        <button class="icon-btn" id="voiceToggle" aria-label="Voice mode">
+          <!-- mic icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M19 11a7 7 0 0 1-14 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M8 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <input id="messageInput" type="text" inputmode="text" autocomplete="off"
+               placeholder="Ask EVA… e.g., “Used EV under $30k with 250+ miles range”" />
+        <button class="send-btn" id="sendBtn">Send</button>
+      </div>
+    </footer>
+
+    <!-- Voice bottom sheet -->
+    <div class="sheet" id="voiceSheet" role="dialog" aria-modal="true" aria-label="Voice mode">
+      <div class="sheet-panel">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <h2 class="sheet-title">Voice mode (demo)</h2>
+        <p class="sheet-sub">
+          This UI is ready for Whisper (or browser speech recognition). Tap the mic to speak — I’ll turn it into a message to EVA.
+        </p>
+
+        <div class="voice-mic">
+          <button class="icon-btn" id="voiceMicBtn" aria-label="Start voice input" style="width:72px;height:72px;border-radius:22px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M19 11a7 7 0 0 1-14 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="voice-status" id="voiceStatus">Not listening.</div>
+
+        <div class="card">
+          <p class="card-title">Transcript</p>
+          <p class="card-sub" id="voiceTranscript">Say something like “I need a 7‑seat EV with 300 miles of range.”</p>
+        </div>
+
+        <div class="sheet-actions" style="margin-top:12px;">
+          <button class="btn" id="closeVoice">Close</button>
+          <button class="btn primary" id="sendTranscript">Send transcript</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alert sheet -->
+    <div class="sheet" id="alertSheet" role="dialog" aria-modal="true" aria-label="Set an alert">
+      <div class="sheet-panel">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <h2 class="sheet-title">Inventory alert</h2>
+        <p class="sheet-sub">Tell EVA what you want. When a matching EV hits dealer inventory, we’ll notify you.</p>
+
+        <form class="form" id="alertForm">
+          <div class="field">
+            <label for="alertNeed">What are you looking for?</label>
+            <input id="alertNeed" name="need" type="text" placeholder="e.g., 2022+ Model Y Long Range under $40k" required />
+          </div>
+
+          <div class="field">
+            <label for="alertZip">ZIP code</label>
+            <input id="alertZip" name="zip" type="text" placeholder="e.g., 90012" />
+          </div>
+
+          <div class="field">
+            <label for="alertContact">Best contact (email or phone)</label>
+            <input id="alertContact" name="contact" type="text" placeholder="you@email.com or (555) 555‑5555" required />
+          </div>
+
+          <button class="btn primary block" type="submit">Create alert</button>
+          <button class="btn block" type="button" id="closeAlert">Cancel</button>
+        </form>
+
+        <p class="footer-note">
+          Demo only — this form doesn’t send anything yet. In production, you’d write this to your database and trigger SMS/email.
+        </p>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

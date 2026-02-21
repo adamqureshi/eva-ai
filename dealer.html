@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Dealers — EVA on ONLYEV</title>
+  <meta name="description" content="Partner with EVA to sell electric vehicles. Send your inventory feed and receive qualified buyers + cash-offer opportunities." />
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <img class="logo" src="assets/logo.png" alt="ONLYEV icon" />
+      <div class="brand">
+        <div class="brand-title">EVA for Dealers</div>
+        <div class="brand-subtitle">Connect EV inventory • Receive qualified shoppers • Pay only on conversion</div>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-link" href="index.html" aria-label="Back to EVA chat">EVA Chat</a>
+      </div>
+    </header>
+
+    <main class="chat">
+      <div class="container page">
+        <section class="hero">
+          <span class="badge">Agentic EV Marketplace</span>
+          <h1 style="margin-top:10px;">Turn EV inventory into conversations that convert.</h1>
+          <p>
+            ONLYEV is building an EV‑only marketplace powered by an AI agent named <strong>EVA</strong>.
+            Shoppers chat or use voice. EVA qualifies intent, matches vehicles, and routes high‑quality leads to your team.
+          </p>
+
+          <div class="row" style="margin-top:14px;">
+            <span class="pill">EVs only</span>
+            <span class="pill">Inventory feed ingestion (free)</span>
+            <span class="pill">Buyer + seller flows</span>
+            <span class="pill">Pay on conversion</span>
+          </div>
+
+          <div class="row" style="margin-top:14px;">
+            <a class="btn primary" href="#dealerForm">Become a dealer partner</a>
+            <a class="btn" href="#pricing">See pricing</a>
+          </div>
+        </section>
+
+        <section class="grid" style="margin-top:12px;">
+          <div class="card">
+            <p class="card-title">How EVA helps you sell more EVs</p>
+            <p class="card-sub">
+              EVA answers questions instantly, filters for budget/range/charging needs, then presents matched inventory with photos,
+              pricing, and next steps. Shoppers can request a call/text, schedule a test drive, or ask for financing options.
+            </p>
+
+            <hr class="sep" />
+
+            <p class="card-title">How EVA helps you buy EVs (cash offers)</p>
+            <p class="card-sub">
+              Sellers describe their EV (VIN, mileage, condition). EVA can request photos and route the lead to participating dealers.
+              You send an offer; EVA keeps the seller engaged until they choose where to sell.
+            </p>
+          </div>
+
+          <div class="card">
+            <p class="card-title">Inventory feed options</p>
+            <p class="card-sub">
+              Start simple. If you already have a feed, we can ingest it. If not, we’ll help you export from your DMS / website.
+            </p>
+
+            <div class="row">
+              <span class="pill">CSV</span>
+              <span class="pill">XML</span>
+              <span class="pill">JSON</span>
+              <span class="pill">SFTP / URL</span>
+              <span class="pill">Manual upload</span>
+            </div>
+
+            <hr class="sep" />
+
+            <p class="card-title">Lead delivery</p>
+            <p class="card-sub">
+              Email + SMS + CRM webhook (later). EVA can also send a “ready to buy” summary so your team can reply fast.
+            </p>
+          </div>
+        </section>
+
+        <section id="pricing" class="card" style="margin-top:12px;">
+          <p class="card-title">Success-fee pricing (pay only when a deal closes)</p>
+          <p class="card-sub">
+            You provide inventory for free. EVA routes shoppers and sellers. ONLYEV charges a flat success fee only after a verified conversion.
+            (These tiers are a starting point — you can adjust later.)
+          </p>
+
+          <div class="pricing" style="margin-top:12px;">
+            <div class="plan">
+              <span class="badge">Starter</span>
+              <h3>Conversion Fee</h3>
+              <div class="price">$500</div>
+              <ul>
+                <li>EV inventory listing + EVA matching</li>
+                <li>Basic lead handoff (email)</li>
+                <li>Cash‑offer requests included</li>
+                <li>Standard placement</li>
+              </ul>
+            </div>
+
+            <div class="plan">
+              <span class="badge">Growth</span>
+              <h3>Conversion Fee</h3>
+              <div class="price">$750</div>
+              <ul>
+                <li>Everything in Starter</li>
+                <li>Buyer intent verification (budget + timeline)</li>
+                <li>SMS lead delivery + appointment request</li>
+                <li>Priority placement in matched results</li>
+              </ul>
+            </div>
+
+            <div class="plan">
+              <span class="badge">Elite</span>
+              <h3>Conversion Fee</h3>
+              <div class="price">$1,000</div>
+              <ul>
+                <li>Everything in Growth</li>
+                <li>Priority routing for “ready to buy” leads</li>
+                <li>Dedicated onboarding + feed monitoring</li>
+                <li>Monthly performance report</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="footer-note">
+            Optional future revenue ideas (not required now): featured inventory placement, dealer subscriptions, finance/insurance referrals,
+            warranty + charger partnerships.
+          </p>
+        </section>
+
+        <section id="dealerForm" class="card" style="margin-top:12px;">
+          <p class="card-title">Dealer partner interest form (demo)</p>
+          <p class="card-sub">
+            This is a frontend demo. In production, you’d submit to your backend/CRM and schedule onboarding.
+          </p>
+
+          <form class="form" id="dealerSignup">
+            <div class="field">
+              <label for="dealerName">Dealership name</label>
+              <input id="dealerName" name="dealerName" type="text" placeholder="e.g., Pacific EV Auto" required />
+            </div>
+
+            <div class="field">
+              <label for="dealerContact">Primary contact</label>
+              <input id="dealerContact" name="dealerContact" type="text" placeholder="Full name" required />
+            </div>
+
+            <div class="field">
+              <label for="dealerEmail">Email</label>
+              <input id="dealerEmail" name="dealerEmail" type="email" placeholder="you@dealer.com" required />
+            </div>
+
+            <div class="field">
+              <label for="dealerPhone">Phone</label>
+              <input id="dealerPhone" name="dealerPhone" type="tel" placeholder="(555) 555‑5555" />
+            </div>
+
+            <div class="field">
+              <label for="dealerCity">City / State</label>
+              <input id="dealerCity" name="dealerCity" type="text" placeholder="e.g., Austin, TX" />
+            </div>
+
+            <div class="field">
+              <label for="dealerFeed">Inventory feed URL (optional)</label>
+              <input id="dealerFeed" name="dealerFeed" type="url" placeholder="https://yourdealer.com/feed.xml" />
+            </div>
+
+            <div class="field">
+              <label for="dealerNotes">Notes</label>
+              <textarea id="dealerNotes" name="dealerNotes" placeholder="Feed format, DMS provider, lead routing preferences, etc."></textarea>
+            </div>
+
+            <button class="btn primary block" type="submit">Submit</button>
+          </form>
+        </section>
+
+        <section class="card" style="margin-top:12px;">
+          <p class="card-title">FAQ</p>
+
+          <details class="turn" style="margin-top:10px;">
+            <summary>
+              <div class="summary-left">
+                <div class="summary-title">Do you charge for inventory ingestion?</div>
+                <div class="summary-meta">No — inventory is free to list.</div>
+              </div>
+              <div class="summary-badge">Tap</div>
+            </summary>
+            <div class="turn-body">
+              <div class="bubble eva">
+                <div class="avatar">EVA</div>
+                <div class="content">
+                  Inventory ingestion is free. ONLYEV makes money when EVA contributes to a verified conversion (a closed deal) via the success fee tier.
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="turn">
+            <summary>
+              <div class="summary-left">
+                <div class="summary-title">What counts as a conversion?</div>
+                <div class="summary-meta">A closed sale tied to an EVA lead.</div>
+              </div>
+              <div class="summary-badge">Tap</div>
+            </summary>
+            <div class="turn-body">
+              <div class="bubble eva">
+                <div class="avatar">EVA</div>
+                <div class="content">
+                  A conversion is a completed sale (or accepted cash offer) where the shopper/seller originated from EVA and the dealer verifies the close.
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="turn">
+            <summary>
+              <div class="summary-left">
+                <div class="summary-title">Can EVA show photos and vehicle details?</div>
+                <div class="summary-meta">Yes — from your feed and VIN decoding.</div>
+              </div>
+              <div class="summary-badge">Tap</div>
+            </summary>
+            <div class="turn-body">
+              <div class="bubble eva">
+                <div class="avatar">EVA</div>
+                <div class="content">
+                  EVA can surface images + key specs from your inventory feed (and optionally enrich listings via VIN decode).
+                  For rare requests, EVA can also expand search beyond inventory (future feature).
+                </div>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <p class="footer-note">
+          © ONLYEV — Demo UI. No data is transmitted. This page is meant for GitHub Pages / quick demos.
+        </p>
+
+      </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+    // Tiny demo handler for the dealer form so it "does something" on the static page.
+    const toast = (msg) => {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2400);
+    };
+
+    const form = document.getElementById('dealerSignup');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('dealerName')?.value?.trim() || 'your dealership';
+      toast(`Thanks — we’ll reach out to ${name} (demo).`);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
